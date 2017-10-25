@@ -10,10 +10,14 @@ Users can:
 * Group items on the y-axis using a pre-selected variable
 * Change the input on the site filter, and see an updated chart
 * Change the input on the row identifier filter, and see an updated chart
+* Change the input on the event type filter, and see an updated chart
 * Sort rows by the earliest occurring event or alphabetical/descending order, and see an updated chart
 * Display metadata when hovering over a mark
-* Click row of the timeline to see a detailed view of the clinical events and the underlying data
+* Click on a hyperlinked y-axis value of the timeline to see a detailed view of the clinical events and the underlying data
+* Search within the data listing
+* Navigate the data listing using pagination
 * Navigate from the detailed view back to the main page
+* Export the data to a .csv file
 
 # Functional Specifications
 
