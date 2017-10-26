@@ -3,29 +3,30 @@
 Users can:
 * See the timeline for an overview of clinical events
 * See points for events occurring on a single day
-* See lines for events that occur on multiple days
+* See lines for events that occur over multiple days
 * View a legend that identifies the marks (points and lines) used in the chart
-* See the number and percentage of rows displayed in the current view (updates with each user interaction)
+* See the number and percentage of row identifiers displayed in the current view (updates with each user interaction)
 * Toggle the x-axis to display different time measures (e.g. study day, visit, or visit number)
-* Group items on the y-axis using a pre-selected variable
-* Change the input on the site filter, and see an updated chart
-* Change the input on the row identifier filter, and see an updated chart
-* Change the input on the event type filter, and see an updated chart
-* Sort rows by the earliest occurring event or alphabetical/descending order, and see an updated chart
-* Display metadata when hovering over a mark
-* Click on a hyperlinked y-axis value of the timeline to see a detailed view of the clinical events and the underlying data
-* Search within the data listing
-* Navigate the data listing using pagination
+* Group items on the y-axis using a preselected variable
+* Change the input on the site filter and see an updated chart
+* Change the input on the row identifier filter and see an updated chart
+* Change the input on the event type filter and see an updated chart
+* Sort row identifiers by earliest event or alphanumerically and see an updated chart
+* Display metadata by hovering over a mark
+* Click on a y-axis tick label to see a detailed view of the clinical events and the underlying data of that row identifier
+* Search the data listing
+* Sort the data listing
+* Navigate the data listing via pagination controls
+* Export the data listing to a .csv file
 * Navigate from the detailed view back to the main page
-* Export the data to a .csv file
 
 # Functional Specifications
 
-Total Participants Shown
-	Displayed in the top right corner of the page, this statement provides the total number of participants in the data set in integers as well as the percentage of participants shown to one decimal place. In the default view, all participant data is included in the chart, or 100%, unless the project team requests otherwise. When filters are used, the data shown in the histogram is manipulated and the number of participant records shown at the top of the page may increase or decrease, depending on the variable selected. 
+## Population Statistics
+Displayed in the top left corner of the page, this statement describes the number of currently selected row identifiers, the total number of row identifiers, and the corresponding sample/population rate formatted as a percentage to one decimal place. Initially all events are visible in the chart and the sample/population rate is set to the number of row identifiers with any event divided by the total number of row identifiers, unless the project team requests otherwise. Filters affect the sample count and the population statistics are updated accordingly.
 
 ## Filter by Participant ID
-This drop-down menu displays a list of all of the participant IDs included in the data set. Each participant is assigned a unique identifier that is associated with their clinical data. Filtering to view a particular participant ID will take the user to a more detailed view of that subject's event data. The default for this filter is set to show data for all participants.
+This drop-down lists all row identifiers included in the data. Selecting a specific row identifier displays a more detailed view of events experienced by that row identifier. This filter defaults to 'All'.
 
 ## Filter by Event Type
 This menu is used to filter on various clinical events in the data set. The default is set to include all events, but users can select one or more events using CTRL + click. Each event type corresponds to a colored dot in the legend above the chart. Selecting an event type will display data that corresponds with the appropriate colored event, so  events can be viewed in the timeline at a glance.
