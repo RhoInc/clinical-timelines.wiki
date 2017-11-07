@@ -1,24 +1,30 @@
-# User Requirements
-
-Users can:
-* See the timeline for an overview of clinical events
-* See points for events occurring on a single day
-* See lines for events that occur over multiple days
+* View the timeline for an overview of clinical events
+* Option to view reference lines for a point of time in the study
+* View points for events occurring on a single day
+* View lines for events that occur over multiple days
+* Option to view symbols that indicate that an event is on-going
 * View a legend that identifies the marks (points and lines) used in the chart
-* See the number and percentage of row identifiers displayed in the current view (updates with each user interaction)
+* Click on the legend to filter on an event type
+* View the number and percentage of row identifiers displayed in the current view (updates with each user interaction)
 * Toggle the x-axis to display different time measures (e.g. study day, visit, or visit number)
-* Group items on the y-axis using a preselected variable
+* Group items on the y-axis using a pre-selected variable
 * Change the input on the site filter and see an updated chart
 * Change the input on the row identifier filter and see an updated chart
 * Change the input on the event type filter and see an updated chart
+* Change the input on the ongoing filter and see an updated chart
+* Highlight an event type
 * Sort row identifiers by earliest event or alphanumerically and see an updated chart
 * Display metadata by hovering over a mark
+* Specify a custom tooltip
 * Click on a y-axis tick label to see a detailed view of the clinical events and the underlying data of that row identifier
+* Specify detail columns to appear in the summary table
+* Specify demographics to appear in participant summary view
 * Search the data listing
 * Sort the data listing
 * Navigate the data listing via pagination controls
 * Export the data listing to a .csv file
 * Navigate from the detailed view back to the main page
+
 
 # Functional Specifications
 
@@ -31,23 +37,41 @@ This drop-down lists all row identifiers included in the data. Selecting a speci
 ## Filter by Event Type
 This menu is used to filter on various clinical events in the data set. The default is set to include all events, but users can select one or more events using CTRL + click. Each event type corresponds to a colored dot in the legend above the chart. Selecting an event type will display data that corresponds with the appropriate colored event, so  events can be viewed in the timeline at a glance.
 
+## Filter using Legend
+In addition to the event type filter, users can filter the data by event type using the legend. This feature can be employed by clicking on a colored box or the event type description next to it. Upon clicking, the data will filter to show only that event type and the status filter above the chart will also reflect this action. To reset the data, ctlr+click on all of the event types to view all of the data again.
+
 ## Filter by Site
-This drop-down lists all the sites included in the data.  The default is set to include all sites, but users can select a specific site to subset the data and alter the chart.   
+This drop-down lists all the sites included in the data.  The default is set to include all sites, but users can select a specific site to subset the data and alter the chart.  
+
+## Filter by Ongoing Status
+This drop-down allows users to select if they would like to view all data, only view ongoing events data, or exclude ongoing event data. Events that are classified as ongoing are capped on the end of the right side with a right arrow symbol indicating this status; only ongoing events receive this symbol.
+
+## Highlight Event Type
+This drop down highlights the selected event type in a bold, black fill. The default is set to 'none', but can be changed to highlight one event type at a time in the chart. 
 
 ## Sort by Subject IDs
 This toggle can sort the participant IDs included in the data set. This option can sort the data by the participants with the earliest occurring clinical event(s) or the participants that appear first alphabetically in descending order. This option defaults to the earliest occurring clinical events and their related participants.
 
+## Y-Axis Grouping Filter
+This drop-down filter allows users to view the y-axis by a selected group. One group by variable can be selected at a time. The default group variable is set to none, but the default can be adjusted to any group upon the project team's request. Selecting a group will display the participant data by group.
+
+## Reference Lines
+Users can opt to view a vertical dotted reference line that marks a study day or another label within the chart. These lines are not included in the default set up because the lines must be specified by the user. Along with the vertical dotted line marking, the lines also have hover capabilities that users can mouse over and see more information about the line.
+
 ## Hover
 By moving a mouse cursor over an event in the chart, users can display metadata for some variables. Hovering the cursor over a particular point will display the name of the event, the day the event started, and the day the event stopped. More information about the event can be accessed by clicking on the participant ID to the left of the chart or filtering on the ID.
 	
-## Detailed View
-Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top right corner of the page will list the participant ID that the user is viewing.
-	
+## Details View
+Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top right corner of the page will list the participant ID that the user is viewing. Users can also add additional participant characteristics , such as demographic information, underneath the participant ID in the details view.
+
 ### Individual Subject Timeline
 The individual subject timeline shows all of the clinical events for a single participant in a timeline graphic. This display shows events broken out by type and includes the same information displayed on hover. The filtering options for participant and event type can also be used in this view.  If a combination of participant and event type is selected that returns no results, then a message stating 'No data selected.' is displayed.
 	
 ### Data Table
-The detailed view shows the raw data for each event associated with a single participant. This data is listed in a table and it shows the event name, sequence number for the event, the day the event started, the day the event stopped, the participant's id, and the site associated with the event.  If the data doesn't fit on the initial page, then pagination options appear at the bottom right corner.
+The detailed view shows the raw data for each event associated with a single participant. This data is listed in a table and it shows the event name, sequence number for the event, the day the event started, the day the event stopped, the participant's id, and the site associated with the event.  Users can add additional columns to this summary table.
+
+## Pagination
+If the data doesn't fit on the initial page, then pagination options appear at the bottom right corner. Each page defaults to show 25 records, so the pagination allows users to explore more data records than what is presented on the default page.
 	
 ### Search box
 The detailed view allows the user to search for a specific term to locate it in the data. To initiate this feature, users can type text into the box and the entry automatically searches through the data listing and displays results with matching text. The number of records displayed is shown to the right of the search box.  To return to the default data display, the user can click in the search box and delete the entered text.
