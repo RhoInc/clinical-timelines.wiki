@@ -84,3 +84,68 @@ Users can download the data as a CSV by clicking on the 'CSV' button located und
 	
 ### Return to the Clinical Timeline
 The 'Back' button is only visible if users have clicked on the detailed view for a given participant. Clicking on this button returns users to the default Clinical Timelines view.
+
+
+# Regression Tests
+
+## Filters and Controls
+* Confirm that the number and percentage of participants is displayed
+* Confirm that legend renders at the top of the chart with a legend item for each event type present in the data
+* Confirm that each event type is represented by a distinct color
+* Confirm that the participants displayed is working correctly by using a filter and noting a change in the number and percentage of participants shown
+* Confirm that filtering by participant ID brings the user to the details view for that user
+* Confirm that within the details view, selecting to view all participants brings the user back to the original chart screen
+* Confirm that filtering by event type shows data for only that event type
+* Confirm that clicking a legend item with a gray background removes that event type from the chart
+* Confirm that clicking a legend item with a white background adds that event type to the chart
+* Confirm that clicking a legend item updates the event type filter accordingly
+* Confirm that filtering by site changes the data points shown and alters the number and percentage of participants displayed
+* Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end
+* Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
+* Confirm that entering the following settings removes the ongoing status icons from the chart: "ongo_col":null 
+* Confirm that the user can highlight any one event type and it receives a bold, black outline
+* Confirm that the user can sort the y-axis by earliest event  
+* Confirm that the user can sort the y-axis alphanumerically 
+* Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
+* Confirm that grouped variables can still be sorted using the y-axis sort dropdown
+* Confirm that other functionality (filter, sort, search, etc) works while grouping is active.
+
+## Chart
+* Confirm that adding the following settings to the CAT produces vertical reference lines: 
+{"referenceLines": [
+    {"studyDay":100,"label":"More than 99"},
+    150
+]}
+* Confirm that hovering over a vertical line displays a text that matches the referenceLines specification
+* Confirm that hovering the mouse over a data point displays metadata about that point
+* Confirm that custom tooltips appear on mouseover by default.
+* Change the "tooltip_col" setting in CAT to another variable (e.g. "STDY") and confirm that that variable is shown instead.
+
+## Details View
+* Confirm that clicking on an individual's ID will take the user to the individual's participant timeline
+* Confirm that the participant's ID  and demographic data appear in the top-left corner
+* Confirm that entering the following settings changes the columns presented in the participant details: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
+* Confirm that entering the following settings changes the participant details and detail labels:
+{"id_characteristics": [
+    {"value_col": "RFSTDTC", "label": "Reference Start Date"},
+    {"value_col": "ARM", "label": "Treatment Group"},
+    {"value_col": "SEX", "label": "Sex"}
+]}
+* Confirm that a data listing for the participant appears below the timeline
+* Confirm that entering the following settings changes the columns presented in the participant detail listing:
+{"details": ["RFSTDTC", "ARM", "SEX"]}
+* Confirm that entering the following settings changes the columns and column headers presented in the participant detail listing:
+{"details": [
+    {"value_col": "RFSTDTC", "label": "Reference Start Date"},
+    {"value_col": "ARM", "label": "Treatment Group"},
+    {"value_col": "SEX", "label": "Sex"}
+]}
+* Confirm that changing the input on the data filters updates the timeline and listing as expected
+* Confirm the participant timeline and listing only display events that correspond with the filters selected
+* Confirm pagination is listed at the bottom of the page and the page links work
+* Type a value into the search box and confirm that the data listing updates
+* Delete the entered value from the search bar and confirm that the data listing resets
+* Click a column header to confirm that it sorts the data values
+* Click the “x” on the sorted column name box and confirm that the box disappears
+* Confirm that clicking on the "CSV" button exports the data to an Excel file
+* Confirm that selecting the back button on the above the timeline takes the user to the main clinical timeline
