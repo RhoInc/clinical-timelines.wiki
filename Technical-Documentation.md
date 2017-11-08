@@ -62,7 +62,7 @@ Users can opt to view a vertical dotted reference line that marks a study day or
 By moving a mouse cursor over an event in the chart, users can display metadata for some variables. Hovering the cursor over a particular point will display the name of the event, the day the event started, and the day the event stopped. More information about the event can be accessed by clicking on the participant ID to the left of the chart or filtering on the ID.
 	
 ## Details View
-Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top right corner of the page will list the participant ID that the user is viewing. Users can also add additional participant characteristics , such as demographic information, underneath the participant ID in the details view.
+Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top right corner of the page will list the participant ID that the user is viewing. Users can also add additional participant characteristics, such as demographic information, underneath the participant ID in the details view.
 
 ### Individual Subject Timeline
 The individual subject timeline shows all of the clinical events for a single participant in a timeline graphic. This display shows events broken out by type and includes the same information displayed on hover. The filtering options for participant and event type can also be used in this view.  If a combination of participant and event type is selected that returns no results, then a message stating 'No data selected.' is displayed.
@@ -108,7 +108,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that the user can sort the y-axis alphanumerically 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
-* Confirm that other functionality (filter, sort, search, etc) works while grouping is active.
+* Confirm that other functionality (filter, sort, search, etc.) works while grouping is active.
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
