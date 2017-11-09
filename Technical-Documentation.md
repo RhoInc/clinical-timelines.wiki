@@ -65,7 +65,7 @@ Users can opt to view a vertical dotted reference line that marks a study day or
 By moving a mouse cursor over an event in the chart, users can display metadata for some variables. Hovering the cursor over a particular point will display the name of the event, the day the event started, and the day the event stopped. More information about the event can be accessed by clicking on the participant ID to the left of the chart or filtering on the ID.  Additional settings can be applied to display different variable data within the tooltip.
 	
 ## Details View
-Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top right corner of the page will list the participant ID that the user is viewing. Users can also add additional participant characteristics, such as demographic information, underneath the participant ID in the details view by configuring the chart settings.  
+Hovering the cursor over a particular data point will display some data, but clicking on the participant ID to the left of the chart or filtering on participant ID will load a more detailed view of all events. This view displays an individual clinical timeline for the participant and the raw data for a participant's clinical events.  When initiated, the top left corner of the page will list the participant ID that the user is viewing. Users can also add additional participant characteristics, such as demographic information, underneath the participant ID in the details view by configuring the chart settings.  
 
 ### Individual Subject Timeline
 The individual subject timeline shows all of the clinical events for a single participant in a timeline graphic. This display shows events broken out by type and includes the same information displayed on hover. The filtering options for participant and event type can also be used in this view.  If a combination of participant and event type is selected that returns no results, then a message stating 'No data selected.' is displayed.
@@ -106,12 +106,12 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
 * Confirm that entering the following settings removes the ongoing status icons from the chart: "ongo_col":null 
-* Confirm that the user can highlight any one event type and it receives a bold, black outline
+* Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
 * Confirm that the user can sort the y-axis by earliest event  
 * Confirm that the user can sort the y-axis alphanumerically 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
-* Confirm that other functionality (filter, sort, search, etc.) works while grouping is active.
+* Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
@@ -119,22 +119,22 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     {"studyDay":100,"label":"More than 99"},
     150
 ]}
-* Confirm that hovering over a vertical line displays a text that matches the referenceLines specification
-* Confirm that hovering the mouse over a data point displays metadata about that point
-* Confirm that custom tooltips appear on mouseover by default.
-* Change the "tooltip_col" setting in CAT to another variable (e.g. "STDY") and confirm that that variable is shown instead.
+* Confirm that hovering over a vertical line displays a text that matches the reference line specification
+* Confirm that hovering the mouse over a data point displays metadata (the name of the event, the day the event started, the day the event stopped) about that point
+* Confirm that custom tooltips appear on mouseover by default
+* Change the "tooltip_col" setting in CAT to another variable (e.g. "STDY") and confirm that the variable is shown within the tooltip
 
 ## Details View
 * Confirm that clicking on an individual's ID will take the user to the individual's participant timeline
-* Confirm that the participant's ID  and demographic data appear in the top-left corner
-* Confirm that entering the following settings changes the columns presented in the participant details: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
-* Confirm that entering the following settings changes the participant details and detail labels:
+* Confirm that the participant's ID  and demographic data appear in the top left corner
+* Confirm that entering the following settings changes the columns presented in the participant details in the top left corner: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
+* Confirm that entering the following settings changes the participant details and detail labels in the top left corner:
 {"id_characteristics": [
     {"value_col": "RFSTDTC", "label": "Reference Start Date"},
     {"value_col": "ARM", "label": "Treatment Group"},
     {"value_col": "SEX", "label": "Sex"}
 ]}
-* Confirm that a data listing for the participant appears below the timeline
+* Confirm that a data listing for the participant appears below the timeline with default columns of: event type, sequence number for the event, the day the event started, the day the event stopped, the participant's id, the site associated with the event, and whether or not it is ongoing
 * Confirm that entering the following settings changes the columns presented in the participant detail listing:
 {"details": ["RFSTDTC", "ARM", "SEX"]}
 * Confirm that entering the following settings changes the columns and column headers presented in the participant detail listing:
@@ -144,11 +144,19 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     {"value_col": "SEX", "label": "Sex"}
 ]}
 * Confirm that changing the input on the data filters updates the timeline and listing as expected
+* Confirm that a message stating 'No data selected.' is displayed when a combination of participant and event type is selected that returns no results
 * Confirm the participant timeline and listing only display events that correspond with the filters selected
 * Confirm pagination is listed at the bottom of the page and the page links work
-* Type a value into the search box and confirm that the data listing updates
+* Type a value into the search box and confirm that the data listing and the "records displayed" value to the right of the box both update
 * Delete the entered value from the search bar and confirm that the data listing resets
 * Click a column header to confirm that it sorts the data values
-* Click the “x” on the sorted column name box and confirm that the box disappears
-* Confirm that clicking on the "CSV" button exports the data to an Excel file
-* Confirm that selecting the back button on the above the timeline takes the user to the main clinical timeline
+* Click the “x” on the sorted column name box and confirm that the box disappears and the sorting is no longer in effect
+* Confirm that selecting the CSV export button allows the user to download a CSV of the data shown
+* Confirm that entering the following settings turns off the corresponding functionality in the participant detail listing:
+{"listingConfig": {
+    "searchable": false,
+    "sortable": false,
+    "pagination": false,
+    "exportable": false
+}}
+* Confirm that selecting the 'Back' button above the timeline takes the user to the main clinical timeline
