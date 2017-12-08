@@ -115,7 +115,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
-{"referenceLines": [
+{"reference_lines": [
     {"studyDay":100,"label":"More than 99"},
     150
 ]}
@@ -153,7 +153,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Click the “x” on the sorted column name box and confirm that the box disappears and the sorting is no longer in effect
 * Confirm that selecting the CSV export button allows the user to download a CSV of the data shown
 * Confirm that entering the following settings turns off the corresponding functionality in the participant detail listing:
-{"listingConfig": {
+{"details_config": {
     "searchable": false,
     "sortable": false,
     "pagination": false,
