@@ -92,9 +92,11 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 # Regression Tests
 
 ## Filters and Controls
-* Confirm that the number and percentage of participants is displayed
+* Confirm that the number and percentage of participants is displayed in their own container, above the controls, in the top left corner
+* Confirm that the Controls and Filters are positioned vertically on the left side of the chart, in a container below the population/participant details
 * Confirm that legend renders at the top of the chart with a legend item for each event type present in the data
 * Confirm that each event type is represented by a distinct color
+* Confirm that clicking on and off event types in the legend acts to update the Event Type filter and which events are seen in the table
 * Confirm that the participants displayed is working correctly by using a filter and noting a change in the number and percentage of participants shown
 * Confirm that filtering by participant ID brings the user to the details view for that user
 * Confirm that within the details view, selecting to view all participants brings the user back to the original chart screen
@@ -102,11 +104,17 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that clicking a legend item with a gray background removes that event type from the chart
 * Confirm that clicking a legend item with a white background adds that event type to the chart
 * Confirm that clicking a legend item updates the event type filter accordingly
-* Confirm that filtering by site changes the data points shown and alters the number and percentage of participants displayed
+* Confirm that Site is not one of the default filters, but that it can be added using:
+{"filters":[
+    {"value_col":"SITE","label":"Site"}
+]}
+* Confirm that if added, filtering by site changes the data points shown and alters the number and percentage of participants displayed
 * Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
 * Confirm that entering the following settings removes the ongoing status icons from the chart: "ongo_col":null 
 * Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
+* Confirm that the user can sort the x-axis by Study Day  
+* Confirm that the user can sort the x-axis by Date
 * Confirm that the user can sort the y-axis by earliest event  
 * Confirm that the user can sort the y-axis alphanumerically 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
@@ -126,7 +134,11 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 
 ## Details View
 * Confirm that clicking on an individual's ID will take the user to the individual's participant timeline
-* Confirm that the participant's ID  and demographic data appear in the top left corner
+* Confirm that the participant's ID and demographic data appear in the top left corner
+* Confirm that legend renders at the top of the chart with a legend item for each event type present in the data
+* Confirm that each event type is represented by a distinct color
+* Confirm that clicking on and off event types in the legend acts to update the Event Type filter and which events are seen in the table
+* Confirm that all controls except the Participant view, Event highlighting, and X-axis scale; and all Filters except the Event Type; are hidden in the individual participant view.
 * Confirm that entering the following settings changes the columns presented in the participant details in the top left corner: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
 * Confirm that entering the following settings changes the participant details and detail labels in the top left corner:
 {"id_characteristics": [
