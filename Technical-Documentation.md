@@ -109,9 +109,9 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     {"value_col":"SITE","label":"Site"}
 ]}
 * Confirm that if added, filtering by site changes the data points shown and alters the number and percentage of participants displayed
-* Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end
+* Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end and some single day events that are designated as ongoing
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
-* Confirm that entering the following settings removes the ongoing status icons from the chart: "ongo_col":null 
+* Confirm that entering the following settings removes the ongoing status icons and corresponding filter from the chart: "ongo_col":null 
 * Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
 * Confirm that the user can sort the x-axis by Study Day  
 * Confirm that the user can sort the x-axis by Date
