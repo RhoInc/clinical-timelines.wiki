@@ -56,7 +56,7 @@ This drop-down highlights the selected event type in a bold, black fill within t
 This toggle can sort the participant IDs included in the data set. This option can sort the data by the participants with the earliest occurring clinical event(s) or the participants that appear first alphabetically in descending order. This option defaults to the earliest occurring clinical events and their related participants.
 
 ## Y-Axis Grouping Filter
-This drop-down filter allows users to view the y-axis by a selected group. One group by variable can be selected at a time. The default group variable is set to 'None', but the default can be adjusted to any group upon the project team's request. Selecting a group will display the participant data by group.
+This drop-down filter allows users to view the y-axis by a selected group. One group by variable can be selected at a time. The default group variable is set to 'None', and there are no available groupings to select, but the default can be adjusted to any group upon the project team's request. Once groupings are added, selecting a group will display the participant data by group.
 
 ## Reference Lines
 Users can opt to view a vertical dotted reference line that marks a study day or another label within the chart. These lines are not included in the default set up because the lines must be specified by the user. Along with the vertical dotted line marking, the lines also have hover capabilities that users can mouse over to see more information about the line.
@@ -117,6 +117,8 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that the user can sort the x-axis by Date
 * Confirm that the user can sort the y-axis by earliest event  
 * Confirm that the user can sort the y-axis alphanumerically 
+* Confirm that adding the following settings to the CAT will add y-axis grouping options:
+{"groupings":["SITE","AGE","SEX","RACE"]} 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
 * Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
@@ -124,7 +126,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
 {"reference_lines": [
-    {"studyDay":100,"label":"More than 99"},
+    {"timepoint":100,"label":"More than 99"},
     150
 ]}
 * Confirm that hovering over a vertical line displays a text that matches the reference line specification
@@ -134,12 +136,12 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 
 ## Details View
 * Confirm that clicking on an individual's ID will take the user to the individual's participant timeline
-* Confirm that the participant's ID and demographic data appear in the top left corner
+* Confirm that the participant's ID appears in the top left corner
 * Confirm that legend renders at the top of the chart with a legend item for each event type present in the data
 * Confirm that each event type is represented by a distinct color
 * Confirm that clicking on and off event types in the legend acts to update the Event Type filter and which events are seen in the table
 * Confirm that all controls except the Participant view, Event highlighting, and X-axis scale; and all Filters except the Event Type; are hidden in the individual participant view.
-* Confirm that entering the following settings changes the columns presented in the participant details in the top left corner: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
+* Confirm that entering the following settings adds the demographic values to the participant ID presented in the participant details in the top left corner: {"id_characteristics": ["RFSTDTC", "ARM", "SEX"]}
 * Confirm that entering the following settings changes the participant details and detail labels in the top left corner:
 {"id_characteristics": [
     {"value_col": "RFSTDTC", "label": "Reference Start Date"},
@@ -158,17 +160,18 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that changing the input on the data filters updates the timeline and listing as expected
 * Confirm that a message stating 'No data selected.' is displayed when a combination of participant and event type is selected that returns no results
 * Confirm the participant timeline and listing only display events that correspond with the filters selected
+* Confirm that the table at the bottom of the participant details page has Search, sort, pagination, and CSV export turned off by default
+* Confirm that entering the following settings turns on the corresponding functionality in the participant detail listing:
+{"details_config": {
+    "searchable": true,
+    "sortable": true,
+    "pagination": true,
+    "exportable": true
+}}
 * Confirm pagination is listed at the bottom of the page and the page links work
 * Type a value into the search box and confirm that the data listing and the "records displayed" value to the right of the box both update
 * Delete the entered value from the search bar and confirm that the data listing resets
 * Click a column header to confirm that it sorts the data values
 * Click the “x” on the sorted column name box and confirm that the box disappears and the sorting is no longer in effect
 * Confirm that selecting the CSV export button allows the user to download a CSV of the data shown
-* Confirm that entering the following settings turns off the corresponding functionality in the participant detail listing:
-{"details_config": {
-    "searchable": false,
-    "sortable": false,
-    "pagination": false,
-    "exportable": false
-}}
 * Confirm that selecting the 'Back' button above the timeline takes the user to the main clinical timeline
