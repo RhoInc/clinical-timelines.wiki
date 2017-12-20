@@ -161,17 +161,17 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that a message stating 'No data selected.' is displayed when a combination of participant and event type is selected that returns no results
 * Confirm the participant timeline and listing only display events that correspond with the filters selected
 * Confirm that the table at the bottom of the participant details page has Search, sort, pagination, and CSV export turned off by default
-* Confirm that entering the following settings turns on the corresponding functionality in the participant detail listing:
-{"details_config": {
-    "searchable": true,
-    "sortable": true,
-    "pagination": true,
-    "exportable": true
-}}
 * Confirm pagination is listed at the bottom of the page and the page links work
 * Type a value into the search box and confirm that the data listing and the "records displayed" value to the right of the box both update
 * Delete the entered value from the search bar and confirm that the data listing resets
 * Click a column header to confirm that it sorts the data values
 * Click the “x” on the sorted column name box and confirm that the box disappears and the sorting is no longer in effect
 * Confirm that selecting the CSV export button allows the user to download a CSV of the data shown
+* Confirm that entering the following settings turns off the corresponding functionality in the participant detail listing:
+{"details_config": {
+    "searchable": false,
+    "sortable": false,
+    "pagination": false,
+    "exportable": false
+}}
 * Confirm that selecting the 'Back' button above the timeline takes the user to the main clinical timeline
