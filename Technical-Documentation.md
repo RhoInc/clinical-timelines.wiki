@@ -122,6 +122,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
 * Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
+* Confirm that the tools work when there are missing values for either day or date variables. Can use the "testData/ADTIMELINES_partialMissing.csv" dataset and note that there are 10 participants with no "Day" info, and 5 participants with no "Date" info in this data set. Participant numbers should change accordingly when switching the x-axis type between Date and Day.
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
