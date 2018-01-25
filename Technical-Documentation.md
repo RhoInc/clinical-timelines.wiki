@@ -123,6 +123,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
 * Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
 * Confirm that the tools work when there are missing values for either day or date variables. Can use the "testData/ADTIMELINES_partialMissing.csv" dataset and note that there are 10 participants with no "Day" info, and 5 participants with no "Date" info in this data set. Participant numbers should change accordingly when switching the x-axis type between Date and Day.
+* Confirm that a chart can be drawn with only one x-axis type, and that in this case, the x-axis control is hidden. Use ADTIMELINES_noDays.csv - which only has date information, but not day information to make sure the X-axis control does not display.
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
@@ -176,3 +177,4 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     "exportable": false
 }}
 * Confirm that selecting the 'Back' button above the timeline takes the user to the main clinical timeline
+* Confirm that no error is thrown when the x-axis time scale is toggled in the participant view, regardless of whether that ID is missing data for one or both time scales. (Use the testData/ADTIMELINES_partialMissing.csv dataset, and a participant with no Participant 01-010 or 01-011.)
