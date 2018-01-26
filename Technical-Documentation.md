@@ -113,7 +113,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
 * Confirm that entering the following settings removes the ongoing status icons and corresponding filter from the chart: "ongo_col":null 
 * Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
-* Confirm that the user can sort the x-axis by Study Day  
+* Confirm that the user can sort the x-axis by Day  
 * Confirm that the user can sort the x-axis by Date
 * Confirm that the user can sort the y-axis by earliest event  
 * Confirm that the user can sort the y-axis alphanumerically 
