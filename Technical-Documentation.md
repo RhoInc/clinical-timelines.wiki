@@ -163,7 +163,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that changing the input on the data filters updates the timeline and listing as expected
 * Confirm that a message stating 'No data selected.' is displayed when a combination of participant and event type is selected that returns no results
 * Confirm the participant timeline and listing only display events that correspond with the filters selected
-* Confirm that the table at the bottom of the participant details page has Search, sort, pagination, and CSV export turned off by default
+* Confirm that the table at the bottom of the participant details page has Search, sort, pagination, and CSV export turned on by default
 * Confirm pagination is listed at the bottom of the page and the page links work
 * Type a value into the search box and confirm that the data listing and the "records displayed" value to the right of the box both update
 * Delete the entered value from the search bar and confirm that the data listing resets
