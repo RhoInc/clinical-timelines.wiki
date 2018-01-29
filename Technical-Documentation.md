@@ -116,15 +116,20 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that the user can sort the x-axis by Day  
 * Confirm that the user can sort the x-axis by Date
 * Confirm that the user can sort the y-axis by earliest event  
-* Confirm that the user can sort the y-axis alphanumerically 
+* Confirm that the user can sort the y-axis alphanumerically
 * Confirm that adding the following settings to the CAT will add y-axis grouping options:
 {"groupings":["SITE","AGE","SEX","RACE"]} 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
+* Confirm that Start and End controls appear in the controls section, defaulted to the current time range. When the x-axis scale is set to date, the Start and End controls display a date range, when set to day, the Start and End controls will be numbers.
+* Confirm that the Start and End controls for date accept input via a date picker that opens when you click on the field, and that the controls for day accept text input and may contain up and down arrows that increment or decrement the time range.
+* Confirm that the Start control cannot be greater than the End control, and vice versa.
 * Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
+* Confirm that a reference line can be added and a corresponding frequency table appears in the left column beneath the controls, where the title of the frequency table matches the reference line tooltip, and the frequency table breaks down the events that overlap the reference line by event type, and if the timelines are grouped, by the group variable. Use these settings: {"groupings":[{"value_col":"SEX","label":"sex"}],"reference_lines":[{"timepoint":"2015-05-01","label":"timepoint"}]}
 * Confirm that the tools work when there are missing values for either day or date variables. Can use the "testData/ADTIMELINES_partialMissing.csv" dataset and note that there are 10 participants with no "Day" info, and 5 participants with no "Date" info in this data set. Participant numbers should change accordingly when switching the x-axis type between Date and Day.
-* Confirm that a chart can be drawn with only one x-axis type, and that in this case, the x-axis control is hidden. Use ADTIMELINES_noDays.csv - which only has date information, but not day information to make sure the X-axis control does not display.
 * Confirm that all ID with missing day or date info are included in the Participant drop down. (In particular, 01-011 through 01-015 in ADTIMELINES_PartialMissing.csv should be visible in the dropdown when x-axis scale is filtered to date and those participants are not visible in the chart).
+* Confirm that a chart can be drawn with only one x-axis type, and that in this case, the x-axis control is hidden. Use ADTIMELINES_noDays.csv - which only has date information, but not day information to make sure the X-axis control does not display.
+
 
 ## Chart
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
