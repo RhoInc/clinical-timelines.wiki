@@ -1,5 +1,6 @@
 * View the timeline for an overview of clinical events
 * Option to view reference lines for a point of time in the study
+* Option to view a frequency table for events that overlap with the reference line date
 * View points for events occurring on a single day
 * View lines for events that occur over multiple days
 * Option to view symbols that indicate that an event is on-going
@@ -35,31 +36,39 @@
 Displayed in the top left corner of the page, this statement describes the number of currently selected row identifiers, the total number of row identifiers, and the corresponding sample/population rate formatted as a percentage to one decimal place. Initially all events are visible in the chart and the sample/population rate is set to the number of row identifiers with any event divided by the total number of row identifiers, unless the project team requests otherwise. Filters affect the sample count and the population statistics are updated accordingly.
 
 ## Filter by Participant ID
-This drop-down lists all row identifiers included in the data. Selecting a specific row identifier displays a more detailed view of events experienced by that row identifier. This filter defaults to 'All'.
-
-## Filter by Event Type
-This menu is used to filter on various clinical events in the data set. The default is set to include all events, but users can select one or more events using CTRL + click. Each event type corresponds to a colored dot in the legend above the chart. Selecting an event type will display data that corresponds with the appropriate colored event, so  events can be viewed in the timeline at a glance.
-
-## Filter using Legend
-In addition to the event type filter, users can filter the data by event type using the legend. This feature can be employed by clicking on a colored box or the event type description next to it. If an event type is already selected, then clicking it in the legend will filter the data so that event type is no longer displayed and it will also deselect the event type within the filter picklist. 
-
-## Filter by Site
-This drop-down lists all the sites included in the data.  The default is set to include all sites, but users can select a specific site to subset the data and alter the chart.  
-
-## Filter by Ongoing Status
-This drop-down allows users to select if they would like to view all data, only view ongoing event data, or exclude ongoing event data. Events that are classified as ongoing are capped on the end of the right side with a right arrow symbol indicating this status.
+This drop-down lists all row identifiers included in the data. Selecting a specific row identifier displays a more detailed view of events experienced by that row identifier. This filter defaults to 'All'. Users can select a participant from the list even if they are not included in the filtered results in the chart.
 
 ## Highlight Event Type
 This drop-down highlights the selected event type in a bold, black fill within the display and also outlines the event type box within the legend. The default is set to 'None', but can be changed to highlight one event type at a time in the chart. 
 
-## Sort by Subject IDs
+## Filter by X-Axis Scale
+The drop-down appears when the data contains both study days and dates. Users are able to select either variable to set as the chart's x-axis. 
+
+## Time Controls 
+This interactive controls accepts text input and offers the user an option to open a calendar for input. Users may input a start and end date range to display as the time range in the chart.
+
+## Filter by Site
+This drop-down lists all the sites included in the data.  The default is set to include all sites, but users can select a specific site to subset the data and alter the chart.  
+
+## Y-Axis Sort Filter
 This toggle can sort the participant IDs included in the data set. This option can sort the data by the participants with the earliest occurring clinical event(s) or the participants that appear first alphabetically in descending order. This option defaults to the earliest occurring clinical events and their related participants.
 
 ## Y-Axis Grouping Filter
 This drop-down filter allows users to view the y-axis by a selected group. One group by variable can be selected at a time. The default group variable is set to 'None', and there are no available groupings to select, but the default can be adjusted to any group upon the project team's request. Once groupings are added, selecting a group will display the participant data by group.
 
+## Filter by Ongoing Status
+This drop-down allows users to select if they would like to view all data, only view ongoing event data, or exclude ongoing event data. Events that are classified as ongoing are capped on the end of the right side with a right arrow symbol indicating this status.
+
+## Filter by Event Type
+This menu is used to filter on various clinical events in the data set. The default is set to include all events, but users can select one or more events using CTRL + click. Each event type corresponds to a colored dot in the legend above the chart. Selecting an event type will display data that corresponds with the appropriate colored event, so  events can be viewed in the timeline at a glance.
+
+## Filter using Legend
+In addition to the event type filter, users can filter the data by event type using the legend. This feature can be employed by clicking on a colored box or the event type description next to it. If an event type is already selected, then clicking it in the legend will filter the data so that event type is no longer displayed and it will also deselect the event type within the filter picklist.
 ## Reference Lines
 Users can opt to view a vertical dotted reference line that marks a study day or another label within the chart. These lines are not included in the default set up because the lines must be specified by the user. Along with the vertical dotted line marking, the lines also have hover capabilities that users can mouse over to see more information about the line.
+
+## Frequency Table
+When the reference lines are in use, there will be a frequency table breaking down the events that overlap the reference line by event type, and if the timelines are grouped, by the group variable.
 
 ## Hover
 By moving a mouse cursor over an event in the chart, users can display metadata for some variables. Hovering the cursor over a particular point will display the name of the event, the day the event started, and the day the event stopped. More information about the event can be accessed by clicking on the participant ID to the left of the chart or filtering on the ID.  Additional settings can be applied to display different variable data within the tooltip.
@@ -71,7 +80,7 @@ Hovering the cursor over a particular data point will display some data, but cli
 The individual subject timeline shows all of the clinical events for a single participant in a timeline graphic. This display shows events broken out by type and includes the same information displayed on hover. The filtering options for participant and event type can also be used in this view.  If a combination of participant and event type is selected that returns no results, then a message stating 'No data selected.' is displayed.
 	
 ### Data Table
-The detailed view shows the raw data for each event associated with a single participant. This data is listed in a table and it shows the event name, sequence number for the event, the day the event started, the day the event stopped, the participant's id, and the site associated with the event.  Users can add additional columns to this summary table by configuring the chart settings.
+The detailed view shows the raw data for each event associated with a single participant. This data is listed in a table and it shows the event name, sequence number for the event, the date and study day the event started, the date and study day the event stopped, the participant's id, and the site associated with the event.  Users can add additional columns to this summary table by configuring the chart settings.
 
 #### Pagination
 If the data doesn't fit on the initial page, then pagination options appear at the bottom right corner. Each page defaults to show 10 records, so the pagination allows users to explore more data records than what is presented on the default page.  This feature can be turned on/off by configuring the chart settings.
@@ -111,6 +120,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that if added, filtering by site changes the data points shown and alters the number and percentage of participants displayed
 * Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end and some single day events that are designated as ongoing
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
+* Confirm that when filters are applied, a user not shown in the chart can be selected from the Participant View and their details listing appears as expected
 * Confirm that entering the following settings removes the ongoing status icons and corresponding filter from the chart: "ongo_col":null 
 * Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
 * Confirm that the user can sort the x-axis by Day  
@@ -156,7 +166,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     {"value_col": "ARM", "label": "Treatment Group"},
     {"value_col": "SEX", "label": "Sex"}
 ]}
-* Confirm that a data listing for the participant appears below the timeline with default columns of: event type, sequence number for the event, the day the event started, the day the event stopped, the participant's id, the site associated with the event, and whether or not it is ongoing
+* Confirm that a data listing for the participant appears below the timeline with default columns of: event type, sequence number for the event, the date and study day the event started, the date and study day the event stopped, the participant's id, the site associated with the event, and whether or not it is ongoing
 * Confirm that entering the following settings changes the columns presented in the participant detail listing:
 {"details": ["RFSTDTC", "ARM", "SEX"]}
 * Confirm that entering the following settings changes the columns and column headers presented in the participant detail listing:
