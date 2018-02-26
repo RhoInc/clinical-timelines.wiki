@@ -182,6 +182,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm pagination is listed at the bottom of the page and the page links work
 * Type a value into the search box and confirm that the data listing and the "records displayed" value to the right of the box both update
 * Delete the entered value from the search bar and confirm that the data listing resets
+* Confirm that a message stating 'No data selected.' is displayed when the search returns no results
 * Click a column header to confirm that it sorts the data values
 * Click the “x” on the sorted column name box and confirm that the box disappears and the sorting is no longer in effect
 * Confirm that selecting the CSV export button allows the user to download a CSV of the data shown
