@@ -102,12 +102,14 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 
 ## Filters and Controls
 * Confirm that the number and percentage of participants is displayed in their own container, above the controls, in the top left corner
+* Confirm that A ⇓ Data button is displayed in the population details container and that the button exports the currently filtered data to .csv with one record per ID per event.
 * Confirm that the Controls and Filters are positioned vertically on the left side of the chart, in a container below the population/participant details
 * Confirm that legend renders at the top of the chart with a legend item for each event type present in the data
 * Confirm that each event type is represented by a distinct color
 * Confirm that clicking on and off event types in the legend acts to update the Event Type filter and which events are seen in the table
 * Confirm that the participants displayed is working correctly by using a filter and noting a change in the number and percentage of participants shown
 * Confirm that filtering by participant ID brings the user to the details view for that user
+* Confirm that within the participant details view, there is a prominent Back button in the participant details container in the top left corner. 
 * Confirm that within the details view, selecting to view all participants brings the user back to the original chart screen
 * Confirm that filtering by event type shows data for only that event type
 * Confirm that clicking a legend item with a gray background removes that event type from the chart
@@ -120,28 +122,27 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that if added, filtering by site changes the data points shown and alters the number and percentage of participants displayed
 * Confirm that filtering to "Y" on ongoing status only shows data points with the right arrow icon on the end and some single day events that are designated as ongoing
 * Confirm that filtering to "N" on ongoing status shows all data points except the ones with the right arrow icon on the end
-* Confirm that when filters are applied, a user not shown in the chart can be selected from the Participant View and their details listing appears as expected
+* Confirm that when filters are applied, a subject not shown in the chart can be selected from the Participant View and their details listing appears as expected
 * Confirm that entering the following settings removes the ongoing status icons and corresponding filter from the chart: "ongo_col":null 
 * Confirm that the user can highlight any one event type and it receives a bold, black fill and also outlines the event type box within the legend
 * Confirm that the user can sort the x-axis by Day  
 * Confirm that the user can sort the x-axis by Date
 * Confirm that the user can sort the y-axis by earliest event  
 * Confirm that the user can sort the y-axis alphanumerically
-* Confirm that adding the following settings to the CAT will add y-axis grouping options:
-{"groupings":["SITE","AGE","SEX","RACE"]} 
+* Confirm that the default view does not contain the Y-axis grouping filter, but Y-axis grouping options can be added via custom settings. Ex: {"groupings":["SITE","AGE","SEX","RACE"]} 
 * Confirm that grouping the participants by a y-axis variable shows a timeline for each variable in the group
 * Confirm that grouped variables can still be sorted using the y-axis sort dropdown
 * Confirm that Start and End controls appear in the controls section, defaulted to the current time range. When the x-axis scale is set to date, the Start and End controls display a date range, when set to day, the Start and End controls will be numbers.
 * Confirm that the Start and End controls for date accept input via a date picker that opens when you click on the field, and that the controls for day accept text input and may contain up and down arrows that increment or decrement the time range.
 * Confirm that the Start control cannot be greater than the End control, and vice versa.
 * Confirm that other functionality (filter, sort, search, etc.) works while grouping is active
-* Confirm that a reference line can be added and a corresponding frequency table appears in the left column beneath the controls, where the title of the frequency table matches the reference line tooltip, and the frequency table breaks down the events that overlap the reference line by event type, and if the timelines are grouped, by the group variable. Use these settings: {"groupings":[{"value_col":"SEX","label":"sex"}],"reference_lines":[{"timepoint":"2015-05-01","label":"timepoint"}]}
 * Confirm that the tools work when there are missing values for either day or date variables. Can use the "testData/ADTIMELINES_partialMissing.csv" dataset and note that there are 10 participants with no "Day" info, and 5 participants with no "Date" info in this data set. Participant numbers should change accordingly when switching the x-axis type between Date and Day.
 * Confirm that all ID with missing day or date info are included in the Participant drop down. (In particular, 01-011 through 01-015 in ADTIMELINES_PartialMissing.csv should be visible in the dropdown when x-axis scale is filtered to date and those participants are not visible in the chart).
 * Confirm that a chart can be drawn with only one x-axis type, and that in this case, the x-axis control is hidden. Use ADTIMELINES_noDays.csv - which only has date information, but not day information to make sure the X-axis control does not display.
 
 
 ## Chart
+* Confirm that hovering anywhere other than over a mark displays a tooltip with the x-position of the mouse (Study Day or Date)
 * Confirm that adding the following settings to the CAT produces vertical reference lines: 
 {"reference_lines": [
     {"timepoint":100,"label":"More than 99"},
@@ -151,6 +152,9 @@ The 'Back' button is only visible if users have clicked on the detailed view for
 * Confirm that hovering the mouse over a data point displays metadata (the name of the event, the day the event started, the day the event stopped) about that point
 * Confirm that custom tooltips appear on mouseover by default
 * Change the "tooltip_col" setting in CAT to another variable (e.g. "STDY") and confirm that the variable is shown within the tooltip
+* Confirm that a reference line can be added and a corresponding frequency table appears in the left column beneath the controls, where the title of the frequency table matches the reference line tooltip, and the frequency table breaks down the events that overlap the reference line by event type, and if the timelines are grouped, by the group variable. Ex settings: {"groupings":[{"value_col":"SEX","label":"sex"}],"reference_lines":[{"timepoint":"2015-05-01","label":"timepoint"}]}
+* Confirm that horizontal group annotations have a white background and that reference lines that overlap horizontal grouping annotations are not visible behind the horizontal grouping annotations. Ex settings: {groupings: ['RACE'], grouping_initial: 'RACE', reference_lines: ['2015-02-07']}
+* Confirm that reference lines are draggable. Hovering over the reference lines displays a pointer hand, and clicking and dragging the reference line moves the reference line. When moved, the reference line should update the reference line's tooltip to the corresponding timepoint, and the tooltip should appear beside the cursor. When the reference line is moved, the frequency table should update accordingly as well.
 
 ## Details View
 * Confirm that clicking on an individual's ID will take the user to the individual's participant timeline
@@ -166,7 +170,7 @@ The 'Back' button is only visible if users have clicked on the detailed view for
     {"value_col": "ARM", "label": "Treatment Group"},
     {"value_col": "SEX", "label": "Sex"}
 ]}
-* Confirm that a data listing for the participant appears below the timeline with default columns of: event type, sequence number for the event, the date and study day the event started, the date and study day the event stopped, the participant's id, the site associated with the event, and whether or not it is ongoing
+* Confirm that a data listing for the participant appears below the timeline with default columns of: event type, sequence number for the event, the date and study day the event started, the date and study day the event stopped,  the site associated with the event, and whether or not it is ongoing. The participant ID should not appear in the details listing, as it is shown in the participant details container at the top left of the chart. The tooltip_col variable should appear in the details listing (by default, this will be the Details column, but it can be configured).
 * Confirm that entering the following settings changes the columns presented in the participant detail listing:
 {"details": ["RFSTDTC", "ARM", "SEX"]}
 * Confirm that entering the following settings changes the columns and column headers presented in the participant detail listing:
