@@ -381,18 +381,16 @@ The object below contains each Webcharts setting as of version 1.3.0.
             per: null, // set in syncSettings()
             tooltip: null, // set in syncSettings()
             attributes: {
-                'clip-path': 'url(#1)',
-                'stroke-width': 4
+                'stroke-width': 6
             }
         },
         {
             type: 'circle',
             per: null, // set in syncSettings()
             tooltip: null, // set in syncSettings()
-            radius: 4,
+            radius: 5,
             attributes: {
-                'clip-path': 'url(#1)',
-                'stroke-width': 2
+                'stroke-width': 4
             }
         }
     ],
@@ -414,7 +412,7 @@ The object below contains each Webcharts setting as of version 1.3.0.
         order: null, // set in syncSettings()
         mark: 'circle'
     },
-    range_band: 30,
+    range_band: 35,
     margin: {
         top: 60,
         right: 40
