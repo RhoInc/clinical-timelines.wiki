@@ -13,4 +13,4 @@ or
 - `endy_col`: _ENDY_
 - `seq_col`: _SEQ_
 
-Single day events are distinguished in that the start day equals the end day.  Otherwise an event has a duration.
+Timepoints (single day events) are distinguished from time intervals (multi-day events) in that the start day equals the end day.
