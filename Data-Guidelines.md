@@ -4,8 +4,10 @@ Data should be one record per event with these columns:
 - `id_col`: _USUBJID_
 - `event_col`: _DOMAIN_
 - `stdt_col`: _STDT_
+
 or
 - `stdy_col`: _STDY_
+
 or
 - `endt_col`: _ENDT_
 - `endy_col`: _ENDY_
