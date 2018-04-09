@@ -7,9 +7,9 @@ Data should be one record per event with these columns:
 
 or
 - `stdy_col`: _STDY_
+- `endt_col`: _ENDT_
 
 or
-- `endt_col`: _ENDT_
 - `endy_col`: _ENDY_
 - `seq_col`: _SEQ_
 
