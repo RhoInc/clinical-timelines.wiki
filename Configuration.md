@@ -3,7 +3,7 @@ The most straightforward way to customize the Clinical Timelines is by using a c
 In addition to the standard Webcharts settings several custom settings not available in the base Webcharts library have been added to the Clinical Timelines to facilitate data mapping and other custom functionality. These custom settings are described in detail below. All defaults can be overwritten by users.
 
 # Renderer-specific settings
-The sections below describe each clinical-timelines setting as of version 1.3.0.
+The sections below describe each clinical-timelines setting as of version 1.4.0.
 
 ## settings.id_col
 `string`
@@ -357,7 +357,7 @@ undefined
 **default:** `true`
 
 # Webcharts settings
-The object below contains each Webcharts setting as of version 1.3.0.
+The object below contains each Webcharts setting as of version 1.4.0.
 
 ```
 {
