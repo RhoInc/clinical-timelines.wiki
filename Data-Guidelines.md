@@ -1,4 +1,3 @@
-# Data Guidelines
 Data should be one record per event with these columns:
 
 - `id_col`: _USUBJID_
