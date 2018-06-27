@@ -32,10 +32,16 @@
 
 # Functional Specifications
 
-## Population Statistics
-Displayed in the top left corner of the page, this statement describes the number of currently selected row identifiers, the total number of row identifiers, and the corresponding sample/population rate formatted as a percentage to one decimal place. Initially all events are visible in the chart and the sample/population rate is set to the number of row identifiers with any event divided by the total number of row identifiers, unless the project team requests otherwise. Filters affect the sample count and the population statistics are updated accordingly.
+## Export Data
+Users can download the data as a CSV by clicking on the download data button located underneath the chart title. The user can also view the download button when looking at a participant's data listing; this button is located under their individual data listing. The CSV file will contain all of the data if no filters have been utilized. If filters have been used, the CSV file will contain the resulting data. The file will also capture any sorting that has been initialized in the data. The CSV download will be named using the following convention: webchartsTableExport, date, and time. This feature can be turned on/off by configuring the chart settings.
 
-## Filter by Participant ID
+## Population Statistics
+Displayed in the top left corner of the page, this statement describes the number of currently selected row identifiers, the total number of row identifiers, and the corresponding sample/population rate formatted as a percentage to one decimal place. Initially all events are visible in the chart and the sample/population rate is set to the number of row identifiers with any event divided by the total number of row identifiers, unless the project team requests otherwise. Filters affect the sample count and the population statistics are updated accordingly. 
+
+## Mark Type Legend
+Located above the chart, the mark type legend communicates what each type of line means for the events shown in the chart. A singular timepoint is shown as a circle; a completed event is shown as a line going through a time interval that begins and ends with a circle; and an ongoing event appears as a line stretching over a time interval that ends with an arrow.
+
+## Filter by Participant View
 This drop-down lists all row identifiers included in the data. Selecting a specific row identifier displays a more detailed view of events experienced by that row identifier. This filter defaults to 'All'. Users can select a participant from the list even if they are not included in the filtered results in the chart.
 
 ## Highlight Event Type
@@ -45,7 +51,7 @@ This drop-down highlights the selected event type in a bold, black fill within t
 The drop-down appears when the data contains both study days and dates. Users are able to select either variable to set as the chart's x-axis. 
 
 ## Time Controls 
-This interactive controls accepts text input and offers the user an option to open a calendar for input. Users may input a start and end date range to display as the time range in the chart.
+The drop-down allows users to select a range of time to apply to the chart. Users can select pre-specified time intervals or use the interactive time controls below the drop-down to select a custom time range. The Start and End controls accepts text input and offers the user an option to open a calendar for input. Manipulating the Start and End time controls will automatically change the time range drop-down to display "User Input". 
 
 ## Filter by Site
 This drop-down lists all the sites included in the data.  The default is set to include all sites, but users can select a specific site to subset the data and alter the chart.  
@@ -64,8 +70,12 @@ This menu is used to filter on various clinical events in the data set. The defa
 
 ## Filter using Legend
 In addition to the event type filter, users can filter the data by event type using the legend. This feature can be employed by clicking on a colored box or the event type description next to it. If an event type is already selected, then clicking it in the legend will filter the data so that event type is no longer displayed and it will also deselect the event type within the filter picklist.
+
 ## Reference Lines
 Users can opt to view a vertical dotted reference line that marks a study day or another label within the chart. These lines are not included in the default set up because the lines must be specified by the user. Along with the vertical dotted line marking, the lines also have hover capabilities that users can mouse over to see more information about the line.
+
+## Symbols
+Each symbol in the chart represents a point in the data. User can specify a type of mark to represent a variable using the 'event_symbols' setting control. The user can choose from circles ( default, squares, diamonds, and multi-directional triangles. The user can also specify the thickness of the black outline surrounding the mark to make it more prominent using the 'mark_thickness'. The user can use the same setting to dictate circle radius. 
 
 ## Frequency Table
 When the reference lines are in use, there will be a frequency table breaking down the events that overlap the reference line by event type, and if the timelines are grouped, by the group variable.
@@ -90,9 +100,6 @@ The detailed view allows the user to search for a specific term to locate it in 
 	
 #### Sort using Column Header
 Users can click on a column header and sort the data within a column in ascending and descending order. The first time a user clicks the column header, the column is sorted in ascending order and a box appears above the data listing containing the variable name that has been selected and an arrow indicating the direction of the ordered data. When a user clicks the column header a second time, the data will be sorted in descending order and the direction of the arrow in the box above the data listing will change to match the new sort. Clicking on the red 'x' within the box containing the variable name both removes the sorting and closes the box.  The sort feature can be turned on/off by configuring the chart settings.
-	
-#### Export Data
-Users can download the data as a CSV by clicking on the 'CSV' button located underneath the chart within the detailed view. The CSV file will contain all of the data if no filters have been utilized. If filters have been used, the CSV file will contain the resulting data. The file will also capture any sorting that has been initialized in the data. The CSV download will be named using the following convention: webchartsTableExport, date, and time. This feature can be turned on/off by configuring the chart settings.
 	
 #### Return to the Clinical Timeline
 The 'Back' button is only visible if users have clicked on the detailed view for a given participant. Clicking on this button returns users to the default Clinical Timelines view.
