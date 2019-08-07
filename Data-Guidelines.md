@@ -24,7 +24,7 @@ required and optional variables:
 |`details[]`||**either**|an array of detail listing variables and associated metadata||
 
 ## Example data
-the first few records of the test dataset
+the first few records of the [test dataset](https://raw.githubusercontent.com/RhoInc/data-library/master/data/clinical-trials/renderer-specific/adtimelines.csv):
 
 | USUBJID | DOMAIN | STDT | ENDT | STDY | ENDY | SEQ | TOOLTIP | ONGO |
 |:--------|:-------|:-----|:-----|:-----|:-----|:----|:--------|:-----|
